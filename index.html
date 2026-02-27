@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Practice</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- Latest compiled and minified CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    .table th,
+    .table td {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container py-4">
+
+    <h1 class="mb-4 fs-3 fs-md-2">Product List</h1>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <input type="text" id="searchInput" class="form-control w-25" placeholder="Search product..." autocomplete="off">
+      <div class="d-flex align-items-center">
+        <label for="perPageSelect" class="me-2 mb-0">Products per page:</label>
+        <select id="perPageSelect" class="form-select w-auto mb-0">
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover table-striped align-middle">
+        <thead class="table-dark">
+          <tr class="table-header">
+            <th class="sortable" data-key="id">ID</th>
+            <th class="sortable" data-key="title">Title</th>
+            <th class="sortable" data-key="price">Price</th>
+            <th class="sortable" data-key="category">Caregory</th>
+            <th>Image</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody">
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <div id="recordInfo" class="fw-semibold">
+        Showing 0 to 0 of 0 records
+      </div>
+
+      <div>
+        <button id="prevBtn" class="btn btn-outline-primary btn-sm me-2">Previous</button>
+        <button id="nextBtn" class="btn btn-outline-primary btn-sm">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+
+    const API_BASE = "https://dummyjson.com/products";
+
+    const filters = {
+      searchQuery: '',
+      page: 1,
+      limit: 5,
+      total: 0
+    };
+
+    async function getSingleProduct(id) {
+      const response = await fetch(`${API_BASE}/${id}`);
+      const product = await response.json();
+
+      alert(`
+        ID: ${product.id}
+        Title: ${product.title}
+        Price: $${product.price}
+        Category: ${product.category}
+      `);
+    }
+
+    function debounce(fn, delay) {
+      let timeout;
+      return (...args) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          fn.apply(this, args);
+        }, delay);
+      }
+    }
+
+    const handleSearch = debounce(function () {
+      filters.searchQuery = $("#searchInput").val();
+      filters.page = 1;
+      loadProducts();
+    }, 400);
+
+    $("#searchInput").on("input", handleSearch);
+
+    function updateRecordInfo() {
+
+      if (filters.total === 0) {
+        $("#recordInfo").text("Showing 0 to 0 of 0 records");
+        return;
+      }
+
+      const start = (filters.page - 1) * filters.limit + 1;
+      const end = Math.min(filters.page * filters.limit, filters.total);
+
+      $("#recordInfo").text(`Showing ${start} to ${end} of ${filters.total} records`);
+    }
+
+    function updateButtons() {
+      $("#prevBtn").prop("disabled", filters.page === 1);
+
+      const totalPages = Math.ceil(filters.total / filters.limit);
+      $("#nextBtn").prop("disabled", filters.page >= totalPages);
+    }
+
+    $("#perPageSelect").on("change", function () {
+      filters.limit = parseInt($(this).val());
+      filters.page = 1;
+      loadProducts();
+    });
+
+    $("#prevBtn").on("click", function () {
+      if (filters.page > 1) {
+        filters.page--;
+        loadProducts();
+      }
+    });
+
+    $("#nextBtn").on("click", function () {
+      const totalPages = Math.ceil(filters.total / filters.limit);
+      if (filters.page < totalPages) {
+        filters.page++;
+        loadProducts();
+      }
+    });
+
+    function isLoading(load) {
+      if (load === true)
+        $("#productTableBody").html(`<tr><td colspan="6" class="text-center text-secondary">Loading...</td></tr>`);
+      else
+        $("#productTableBody").html();
+    }
+
+    async function loadProducts() {
+
+      let url = "";
+      isLoading(true);
+
+      if (filters.searchQuery) {
+        url = `${API_BASE}/search?q=${filters.searchQuery}&limit=${filters.limit}&skip=${(filters.page - 1) * filters.limit}`;
+      } else {
+        url = `${API_BASE}?limit=${filters.limit}&skip=${(filters.page - 1) * filters.limit}`;
+      }
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        filters.total = data.total;
+
+        createTable(data.products);
+        updateRecordInfo();
+        updateButtons();
+
+      } catch (error) {
+        console.log("Error loading products");
+      }
+    }
+
+    function createTable(products) {
+
+      let output = "";
+
+      if (products.length === 0) {
+        output = `<tr><td colspan="6" class="text-center text-secondary">No Records Found</td></tr>`;
+      } else {
+        $.each(products, function (index, product) {
+          output += `
+        <tr>
+          <td>${product.id}</td>
+          <td>${product.title}</td>
+          <td>$${product.price}</td>
+          <td>${product.category}</td>
+          <td>
+            <img src="${product.thumbnail}" 
+                 class="img-fluid rounded" 
+                 style="width:60px;height:60px;">
+          </td>
+          <td>
+            <button class="btn btn-sm btn-warning viewBtn" data-id="${product.id}">View</button>
+            <button class="btn btn-sm btn-danger deleteBtn" data-id="${product.id}">Delete</button>
+          </td>
+        </tr>
+      `;
+        });
+      }
+
+      isLoading(false);
+      $("#productTableBody").html(output);
+    }
+
+    loadProducts();
+
+  </script>
+
+</body>
+
+</html>
