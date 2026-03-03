@@ -79,18 +79,6 @@
       total: 0
     };
 
-    async function getSingleProduct(id) {
-      const response = await fetch(`${API_BASE}/${id}`);
-      const product = await response.json();
-
-      alert(`
-        ID: ${product.id}
-        Title: ${product.title}
-        Price: $${product.price}
-        Category: ${product.category}
-      `);
-    }
-
     function debounce(fn, delay) {
       let timeout;
       return (...args) => {
@@ -110,7 +98,6 @@
     $("#searchInput").on("input", handleSearch);
 
     function updateRecordInfo() {
-
       if (filters.total === 0) {
         $("#recordInfo").text("Showing 0 to 0 of 0 records");
         return;
@@ -158,7 +145,6 @@
     }
 
     async function loadProducts() {
-
       let url = "";
       isLoading(true);
 
@@ -195,7 +181,7 @@
         <tr>
           <td>${product.id}</td>
           <td>${product.title}</td>
-          <td>$${product.price}</td>
+          <td>₹${product.price}</td>
           <td>${product.category}</td>
           <td>
             <img src="${product.thumbnail}" 
