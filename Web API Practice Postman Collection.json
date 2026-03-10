@@ -1,0 +1,1250 @@
+{
+	"info": {
+		"_postman_id": "379eecb3-3aa6-47bb-a627-4cf75b2ee344",
+		"name": "Web API Practice - Abhi",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "52763228",
+		"_collection_link": "https://abhi-andani-simform-912215.postman.co/workspace/Abhi-Simform's-Workspace~3a47549d-6806-452a-84f6-e65ee6416f0a/collection/52763228-379eecb3-3aa6-47bb-a627-4cf75b2ee344?action=share&source=collection_link&creator=52763228"
+	},
+	"item": [
+		{
+			"name": "Basic",
+			"item": [
+				{
+					"name": "GET – Fetch list of products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products?limit=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": [
+						{
+							"name": "GET – Fetch list of products",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/products?limit=5",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:00:35 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"1cf6-vKLgOnINYP3dn8/IH5KH5MkT1tI\""
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "98"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772452844"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2Fl23G9ZyUDzPFfY0mF4qsRQh45GzWsCk8tauwt38n2z4YCBp%2BAH6W7dnBMeh8WRPdXgCT%2BLsmdzIyyHPL5mkTDdndScRIDflercr\"}]}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d603dec3eca0f58-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"products\": [\n        {\n            \"id\": 1,\n            \"title\": \"Essence Mascara Lash Princess\",\n            \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n            \"category\": \"beauty\",\n            \"price\": 9.99,\n            \"discountPercentage\": 10.48,\n            \"rating\": 2.56,\n            \"stock\": 99,\n            \"tags\": [\n                \"beauty\",\n                \"mascara\"\n            ],\n            \"brand\": \"Essence\",\n            \"sku\": \"BEA-ESS-ESS-001\",\n            \"weight\": 4,\n            \"dimensions\": {\n                \"width\": 15.14,\n                \"height\": 13.08,\n                \"depth\": 22.99\n            },\n            \"warrantyInformation\": \"1 week warranty\",\n            \"shippingInformation\": \"Ships in 3-5 business days\",\n            \"availabilityStatus\": \"In Stock\",\n            \"reviews\": [\n                {\n                    \"rating\": 3,\n                    \"comment\": \"Would not recommend!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Eleanor Collins\",\n                    \"reviewerEmail\": \"eleanor.collins@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 4,\n                    \"comment\": \"Very satisfied!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Lucas Gordon\",\n                    \"reviewerEmail\": \"lucas.gordon@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 5,\n                    \"comment\": \"Highly impressed!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Eleanor Collins\",\n                    \"reviewerEmail\": \"eleanor.collins@x.dummyjson.com\"\n                }\n            ],\n            \"returnPolicy\": \"No return policy\",\n            \"minimumOrderQuantity\": 48,\n            \"meta\": {\n                \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n                \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n                \"barcode\": \"5784719087687\",\n                \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n            },\n            \"images\": [\n                \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n            ],\n            \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\"\n        },\n        {\n            \"id\": 2,\n            \"title\": \"Eyeshadow Palette with Mirror\",\n            \"description\": \"The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.\",\n            \"category\": \"beauty\",\n            \"price\": 19.99,\n            \"discountPercentage\": 18.19,\n            \"rating\": 2.86,\n            \"stock\": 34,\n            \"tags\": [\n                \"beauty\",\n                \"eyeshadow\"\n            ],\n            \"brand\": \"Glamour Beauty\",\n            \"sku\": \"BEA-GLA-EYE-002\",\n            \"weight\": 9,\n            \"dimensions\": {\n                \"width\": 9.26,\n                \"height\": 22.47,\n                \"depth\": 27.67\n            },\n            \"warrantyInformation\": \"1 year warranty\",\n            \"shippingInformation\": \"Ships in 2 weeks\",\n            \"availabilityStatus\": \"In Stock\",\n            \"reviews\": [\n                {\n                    \"rating\": 5,\n                    \"comment\": \"Great product!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Savannah Gomez\",\n                    \"reviewerEmail\": \"savannah.gomez@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 4,\n                    \"comment\": \"Awesome product!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Christian Perez\",\n                    \"reviewerEmail\": \"christian.perez@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 1,\n                    \"comment\": \"Poor quality!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Nicholas Bailey\",\n                    \"reviewerEmail\": \"nicholas.bailey@x.dummyjson.com\"\n                }\n            ],\n            \"returnPolicy\": \"7 days return policy\",\n            \"minimumOrderQuantity\": 20,\n            \"meta\": {\n                \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n                \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n                \"barcode\": \"9170275171413\",\n                \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n            },\n            \"images\": [\n                \"https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp\"\n            ],\n            \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp\"\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Powder Canister\",\n            \"description\": \"The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.\",\n            \"category\": \"beauty\",\n            \"price\": 14.99,\n            \"discountPercentage\": 9.84,\n            \"rating\": 4.64,\n            \"stock\": 89,\n            \"tags\": [\n                \"beauty\",\n                \"face powder\"\n            ],\n            \"brand\": \"Velvet Touch\",\n            \"sku\": \"BEA-VEL-POW-003\",\n            \"weight\": 8,\n            \"dimensions\": {\n                \"width\": 29.27,\n                \"height\": 27.93,\n                \"depth\": 20.59\n            },\n            \"warrantyInformation\": \"3 months warranty\",\n            \"shippingInformation\": \"Ships in 1-2 business days\",\n            \"availabilityStatus\": \"In Stock\",\n            \"reviews\": [\n                {\n                    \"rating\": 4,\n                    \"comment\": \"Would buy again!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Alexander Jones\",\n                    \"reviewerEmail\": \"alexander.jones@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 5,\n                    \"comment\": \"Highly impressed!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Elijah Cruz\",\n                    \"reviewerEmail\": \"elijah.cruz@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 1,\n                    \"comment\": \"Very dissatisfied!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Avery Perez\",\n                    \"reviewerEmail\": \"avery.perez@x.dummyjson.com\"\n                }\n            ],\n            \"returnPolicy\": \"No return policy\",\n            \"minimumOrderQuantity\": 22,\n            \"meta\": {\n                \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n                \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n                \"barcode\": \"8418883906837\",\n                \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n            },\n            \"images\": [\n                \"https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp\"\n            ],\n            \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp\"\n        },\n        {\n            \"id\": 4,\n            \"title\": \"Red Lipstick\",\n            \"description\": \"The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.\",\n            \"category\": \"beauty\",\n            \"price\": 12.99,\n            \"discountPercentage\": 12.16,\n            \"rating\": 4.36,\n            \"stock\": 91,\n            \"tags\": [\n                \"beauty\",\n                \"lipstick\"\n            ],\n            \"brand\": \"Chic Cosmetics\",\n            \"sku\": \"BEA-CHI-LIP-004\",\n            \"weight\": 1,\n            \"dimensions\": {\n                \"width\": 18.11,\n                \"height\": 28.38,\n                \"depth\": 22.17\n            },\n            \"warrantyInformation\": \"3 year warranty\",\n            \"shippingInformation\": \"Ships in 1 week\",\n            \"availabilityStatus\": \"In Stock\",\n            \"reviews\": [\n                {\n                    \"rating\": 4,\n                    \"comment\": \"Great product!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Liam Garcia\",\n                    \"reviewerEmail\": \"liam.garcia@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 5,\n                    \"comment\": \"Great product!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Ruby Andrews\",\n                    \"reviewerEmail\": \"ruby.andrews@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 5,\n                    \"comment\": \"Would buy again!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Clara Berry\",\n                    \"reviewerEmail\": \"clara.berry@x.dummyjson.com\"\n                }\n            ],\n            \"returnPolicy\": \"7 days return policy\",\n            \"minimumOrderQuantity\": 40,\n            \"meta\": {\n                \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n                \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n                \"barcode\": \"9467746727219\",\n                \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n            },\n            \"images\": [\n                \"https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp\"\n            ],\n            \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp\"\n        },\n        {\n            \"id\": 5,\n            \"title\": \"Red Nail Polish\",\n            \"description\": \"The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.\",\n            \"category\": \"beauty\",\n            \"price\": 8.99,\n            \"discountPercentage\": 11.44,\n            \"rating\": 4.32,\n            \"stock\": 79,\n            \"tags\": [\n                \"beauty\",\n                \"nail polish\"\n            ],\n            \"brand\": \"Nail Couture\",\n            \"sku\": \"BEA-NAI-NAI-005\",\n            \"weight\": 8,\n            \"dimensions\": {\n                \"width\": 21.63,\n                \"height\": 16.48,\n                \"depth\": 29.84\n            },\n            \"warrantyInformation\": \"1 month warranty\",\n            \"shippingInformation\": \"Ships overnight\",\n            \"availabilityStatus\": \"In Stock\",\n            \"reviews\": [\n                {\n                    \"rating\": 2,\n                    \"comment\": \"Poor quality!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Benjamin Wilson\",\n                    \"reviewerEmail\": \"benjamin.wilson@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 5,\n                    \"comment\": \"Great product!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Liam Smith\",\n                    \"reviewerEmail\": \"liam.smith@x.dummyjson.com\"\n                },\n                {\n                    \"rating\": 1,\n                    \"comment\": \"Very unhappy with my purchase!\",\n                    \"date\": \"2025-04-30T09:41:02.053Z\",\n                    \"reviewerName\": \"Clara Berry\",\n                    \"reviewerEmail\": \"clara.berry@x.dummyjson.com\"\n                }\n            ],\n            \"returnPolicy\": \"No return policy\",\n            \"minimumOrderQuantity\": 22,\n            \"meta\": {\n                \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n                \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n                \"barcode\": \"4063010628104\",\n                \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n            },\n            \"images\": [\n                \"https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp\"\n            ],\n            \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/thumbnail.webp\"\n        }\n    ],\n    \"total\": 194,\n    \"skip\": 0,\n    \"limit\": 5\n}"
+						},
+						{
+							"name": "GET – Fetch list of products invalid endpoint",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/productssss?limit=5",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"productssss"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:19:26 GMT"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "97"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772453974"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=97z9LAVRuVUJn3ATkPAX3RFjqTqIqlWGxf7nNW%2FHhJEFnjYfY9l80518dwZM%2BnkEHNC30PXvCVjSEgLAlU7bAUx%2Fl%2FC7bUDwBl4%2Fa2M%3D\"}]}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d60598a79f9fd21-SIN"
+								}
+							],
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "GET – Fetch list of products invalid request type",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/products?limit=5",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:19:53 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/html; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "content-security-policy",
+									"value": "default-src 'none'"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "99"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772454004"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2BHg93LTXbbQ09uq955eDHhd3sK4SJ7XFGaYsqXRtLtBbNZoPeXfkCVZT9SZeDadNL5woX%2FMu0AXtxI5q3gBfK3cl78kQpMXxLIIq9hk%3D\"}]}"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d605a348a30fd21-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error</title>\n    </head>\n    <body>\n        <pre>Cannot PATCH /products</pre>\n    </body>\n</html>"
+						}
+					]
+				},
+				{
+					"name": "GET – Fetch single products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"1"
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": [
+						{
+							"name": "GET – Fetch single post",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/products/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:00:53 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "99"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1769570099"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk\""
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Age",
+									"value": "545039"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-store"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "HIT"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=EcJk9pU5ce%2FuKicAcMEziP60NNf28vSWSZB2DKgnN14i6sk7L%2B6%2FVj4y4luy8dXqQzEq%2FslGHYWEcHgb2GPGxiTDtmOiJnZ22Cwr\"}]}"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d603e614c850f58-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"title\": \"Essence Mascara Lash Princess\",\n    \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n    \"category\": \"beauty\",\n    \"price\": 9.99,\n    \"discountPercentage\": 10.48,\n    \"rating\": 2.56,\n    \"stock\": 99,\n    \"tags\": [\n        \"beauty\",\n        \"mascara\"\n    ],\n    \"brand\": \"Essence\",\n    \"sku\": \"BEA-ESS-ESS-001\",\n    \"weight\": 4,\n    \"dimensions\": {\n        \"width\": 15.14,\n        \"height\": 13.08,\n        \"depth\": 22.99\n    },\n    \"warrantyInformation\": \"1 week warranty\",\n    \"shippingInformation\": \"Ships in 3-5 business days\",\n    \"availabilityStatus\": \"In Stock\",\n    \"reviews\": [\n        {\n            \"rating\": 3,\n            \"comment\": \"Would not recommend!\",\n            \"date\": \"2025-04-30T09:41:02.053Z\",\n            \"reviewerName\": \"Eleanor Collins\",\n            \"reviewerEmail\": \"eleanor.collins@x.dummyjson.com\"\n        },\n        {\n            \"rating\": 4,\n            \"comment\": \"Very satisfied!\",\n            \"date\": \"2025-04-30T09:41:02.053Z\",\n            \"reviewerName\": \"Lucas Gordon\",\n            \"reviewerEmail\": \"lucas.gordon@x.dummyjson.com\"\n        },\n        {\n            \"rating\": 5,\n            \"comment\": \"Highly impressed!\",\n            \"date\": \"2025-04-30T09:41:02.053Z\",\n            \"reviewerName\": \"Eleanor Collins\",\n            \"reviewerEmail\": \"eleanor.collins@x.dummyjson.com\"\n        }\n    ],\n    \"returnPolicy\": \"No return policy\",\n    \"minimumOrderQuantity\": 48,\n    \"meta\": {\n        \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n        \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n        \"barcode\": \"5784719087687\",\n        \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n    },\n    \"images\": [\n        \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n    ],\n    \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\"\n}"
+						},
+						{
+							"name": "GET – 404 – Fetch single products",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/products/11111",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products",
+										"11111"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:17:33 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"2f-IHJWAAc+c6/mgtilYp8Jq6WuE1o\""
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "95"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772453854"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=sQkj8OiogNy%2BQib9XOiI6EIX5C7KB1IGh97a2nmKRLyGPNc962A5%2BpPE2VhHeoxFzAWXCjEwq33rQA3ZJYewrAIE%2BzNDgt96iPxq7hs%3D\"}]}"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d6056c3d9aefd2b-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Product with id '11111' not found\"\n}"
+						}
+					]
+				},
+				{
+					"name": "POST – Create new products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Essence Mascara Lash Princess\",\n  \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n  \"category\": \"beauty\",\n  \"price\": 9.99,\n  \"discountPercentage\": 10.48,\n  \"rating\": 2.56,\n  \"stock\": 99,\n  \"tags\": [\"beauty\", \"mascara\"],\n  \"brand\": \"Essence\",\n  \"sku\": \"BEA-ESS-ESS-001\",\n  \"weight\": 4,\n  \"dimensions\": {\n    \"width\": 15.14,\n    \"height\": 13.08,\n    \"depth\": 22.99\n  },\n  \"warrantyInformation\": \"1 week warranty\",\n  \"shippingInformation\": \"Ships in 3-5 business days\",\n  \"availabilityStatus\": \"In Stock\",\n  \"returnPolicy\": \"No return policy\",\n  \"minimumOrderQuantity\": 48,\n  \"meta\": {\n    \"barcode\": \"5784719087687\",\n    \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n  },\n  \"images\": [\n    \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n  ],\n  \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/products/add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"add"
+							]
+						},
+						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+					},
+					"response": [
+						{
+							"name": "POST – Create new products",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Essence Mascara Lash Princess\",\n  \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n  \"category\": \"beauty\",\n  \"price\": 9.99,\n  \"discountPercentage\": 10.48,\n  \"rating\": 2.56,\n  \"stock\": 99,\n  \"tags\": [\"beauty\", \"mascara\"],\n  \"brand\": \"Essence\",\n  \"sku\": \"BEA-ESS-ESS-001\",\n  \"weight\": 4,\n  \"dimensions\": {\n    \"width\": 15.14,\n    \"height\": 13.08,\n    \"depth\": 22.99\n  },\n  \"warrantyInformation\": \"1 week warranty\",\n  \"shippingInformation\": \"Ships in 3-5 business days\",\n  \"availabilityStatus\": \"In Stock\",\n  \"returnPolicy\": \"No return policy\",\n  \"minimumOrderQuantity\": 48,\n  \"meta\": {\n    \"barcode\": \"5784719087687\",\n    \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n  },\n  \"images\": [\n    \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n  ],\n  \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/products/add",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products",
+										"add"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:10:02 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "552"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"228-bdzOmL5H4tWIDBqRXv84ZoN9q5Q\""
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "71"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772453404"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=3YWSI415MBRCPASEYuCFkCm6kaSzybAJABOt%2BXIRVowfZ6NwBFPTUToS1Y7cAUMS9tDeN34CoSPOD46Ic%2BLNYFPPcKtvFN5IGy3bGPk%3D\"}]}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d604bc5a8a72af5-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 195,\n    \"title\": \"Essence Mascara Lash Princess\",\n    \"price\": 9.99,\n    \"discountPercentage\": 10.48,\n    \"stock\": 99,\n    \"rating\": 2.56,\n    \"images\": [\n        \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n    ],\n    \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\",\n    \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n    \"brand\": \"Essence\",\n    \"category\": \"beauty\"\n}"
+						}
+					]
+				},
+				{
+					"name": "PUT – Update products",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Essence Mascara Lash Princess - Updated\",\n  \"description\": \"Updated description for PUT request testing.\",\n  \"price\": 12.99,\n  \"stock\": 120,\n  \"brand\": \"Essence\",\n  \"category\": \"beauty\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/products/150",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"150"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "PUT – Update products",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Essence Mascara Lash Princess - Updated\",\n  \"description\": \"Updated description for PUT request testing.\",\n  \"price\": 12.99,\n  \"stock\": 120,\n  \"brand\": \"Essence\",\n  \"category\": \"beauty\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/products/150",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products",
+										"150"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:14:00 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"1b1-5Qo14LWgAlHm3UFIcX63D89CIuI\""
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "97"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772453644"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=UurIXVNSBOZw0uA01O4Bpe%2B1YrJ8nz4d3h410KmM7IS9xS0eLRuvLBoUDyJNc8lMMVQRo8hOdiyzeYfeo0SNz3dJedqJgncFd7hz4m4%3D\"}]}"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d605192ba011edc-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 150,\n    \"title\": \"Essence Mascara Lash Princess - Updated\",\n    \"price\": 12.99,\n    \"discountPercentage\": 19.51,\n    \"stock\": 120,\n    \"rating\": 4.66,\n    \"images\": [\n        \"https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/1.webp\"\n    ],\n    \"thumbnail\": \"https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/thumbnail.webp\",\n    \"description\": \"Updated description for PUT request testing.\",\n    \"brand\": \"Essence\",\n    \"category\": \"beauty\"\n}"
+						}
+					]
+				},
+				{
+					"name": "PATCH – Partial products",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"price\": 14.49,\n  \"stock\": 80\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "PATCH – Partial products",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"price\": 14.49,\n  \"stock\": 80\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/products/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:14:35 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"227-okN5w0o4WazbvucOEbrs2ldugO0\""
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "96"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772453684"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=B7SPUG4B1BjYOV3VWBQ4rQeKV%2FMU2PQ4QXTJhMK2kkc0ghVETdbWoyEaUsMqWiwVu8Wg192K1%2Bou18SInJc6EW2I4fpNwByCqdYFjvI%3D\"}]}"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d60526d39451edc-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"title\": \"Essence Mascara Lash Princess\",\n    \"price\": 14.49,\n    \"discountPercentage\": 10.48,\n    \"stock\": 80,\n    \"rating\": 2.56,\n    \"images\": [\n        \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n    ],\n    \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\",\n    \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n    \"brand\": \"Essence\",\n    \"category\": \"beauty\"\n}"
+						}
+					]
+				},
+				{
+					"name": "DELETE – Delete products",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/products/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"products",
+								"1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "DELETE – Delete products",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/products/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"products",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 02 Mar 2026 12:15:03 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "access-control-allow-origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "etag",
+									"value": "W/\"61e-JKUsbXLjj9MP6mc/sk0et8PGBLc\""
+								},
+								{
+									"key": "strict-transport-security",
+									"value": "max-age=15552000; includeSubDomains"
+								},
+								{
+									"key": "vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "x-content-type-options",
+									"value": "nosniff"
+								},
+								{
+									"key": "x-dns-prefetch-control",
+									"value": "off"
+								},
+								{
+									"key": "x-download-options",
+									"value": "noopen"
+								},
+								{
+									"key": "x-frame-options",
+									"value": "SAMEORIGIN"
+								},
+								{
+									"key": "x-ratelimit-limit",
+									"value": "100"
+								},
+								{
+									"key": "x-ratelimit-remaining",
+									"value": "99"
+								},
+								{
+									"key": "x-ratelimit-reset",
+									"value": "1772453714"
+								},
+								{
+									"key": "x-xss-protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Nel",
+									"value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Wsa6ZeGP30reIlVm9Z73bswJqiUvGH%2Bpgyys1vgQ840YviEiwieOWsMPITePsE%2B%2BeZBCVCMKEGJiyn8Q4ws4KVO6HFNK34kOdWxO4og%3D\"}]}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "9d60531e7c9b1edc-SIN"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"title\": \"Essence Mascara Lash Princess\",\n    \"description\": \"The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.\",\n    \"category\": \"beauty\",\n    \"price\": 9.99,\n    \"discountPercentage\": 10.48,\n    \"rating\": 2.56,\n    \"stock\": 99,\n    \"tags\": [\n        \"beauty\",\n        \"mascara\"\n    ],\n    \"brand\": \"Essence\",\n    \"sku\": \"BEA-ESS-ESS-001\",\n    \"weight\": 4,\n    \"dimensions\": {\n        \"width\": 15.14,\n        \"height\": 13.08,\n        \"depth\": 22.99\n    },\n    \"warrantyInformation\": \"1 week warranty\",\n    \"shippingInformation\": \"Ships in 3-5 business days\",\n    \"availabilityStatus\": \"In Stock\",\n    \"reviews\": [\n        {\n            \"rating\": 3,\n            \"comment\": \"Would not recommend!\",\n            \"date\": \"2025-04-30T09:41:02.053Z\",\n            \"reviewerName\": \"Eleanor Collins\",\n            \"reviewerEmail\": \"eleanor.collins@x.dummyjson.com\"\n        },\n        {\n            \"rating\": 4,\n            \"comment\": \"Very satisfied!\",\n            \"date\": \"2025-04-30T09:41:02.053Z\",\n            \"reviewerName\": \"Lucas Gordon\",\n            \"reviewerEmail\": \"lucas.gordon@x.dummyjson.com\"\n        },\n        {\n            \"rating\": 5,\n            \"comment\": \"Highly impressed!\",\n            \"date\": \"2025-04-30T09:41:02.053Z\",\n            \"reviewerName\": \"Eleanor Collins\",\n            \"reviewerEmail\": \"eleanor.collins@x.dummyjson.com\"\n        }\n    ],\n    \"returnPolicy\": \"No return policy\",\n    \"minimumOrderQuantity\": 48,\n    \"meta\": {\n        \"createdAt\": \"2025-04-30T09:41:02.053Z\",\n        \"updatedAt\": \"2025-04-30T09:41:02.053Z\",\n        \"barcode\": \"5784719087687\",\n        \"qrCode\": \"https://cdn.dummyjson.com/public/qr-code.png\"\n    },\n    \"images\": [\n        \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp\"\n    ],\n    \"thumbnail\": \"https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp\",\n    \"isDeleted\": true,\n    \"deletedOn\": \"2026-03-02T12:15:03.556Z\"\n}"
+						}
+					]
+				}
+			]
+		}
+	]
+}
